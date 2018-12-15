@@ -19,6 +19,6 @@ There are commented-out includes for the Stylus folders `global`, `components`, 
 
 In a similar way to Stylus includes, you should aim to keep your JavaScript to modules wherever possible, to make it easier to debug and extend your code. You'll see a couple of modules being imported, which you can copy to make your own. You can read more about using modules in the [Node documentation](https://nodejs.org/api/modules.html).
 
-The `baseurl` variable in `gulpfile.js` should be set to your project's root, if using the [gulp-file-include](https://www.npmjs.com/package/gulp-file-include) package for templating. You can then use `@@baseurl` to reference the project's root in your templates, changing `baseurl` variable in `gulpfile.js` and recompile when you need to compile templates for hosting on GitHub Pages, for instance.
+The `baseurl` variable in `gulpfile.js` should be set to your project's root, if using the [gulp-file-include](https://www.npmjs.com/package/gulp-file-include) package for templating. You can then use `@@baseurl` to reference the project's root in your templates, changing the `baseurl` variable in `gulpfile.js` and recompiling when you need to compile templates for hosting on GitHub Pages, for instance.
 
 You'll see an example of the `gulp-file-include` templating system in the `templates` folder. You can read the [documentation](https://www.npmjs.com/package/gulp-file-include), or remove it in favour of [Django](https://www.djangoproject.com), [Vue](https://vuejs.org), [Gatsby](https://www.gatsbyjs.org) etc.
