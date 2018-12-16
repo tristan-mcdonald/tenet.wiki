@@ -1,7 +1,7 @@
 ## Tenet's use of value interpolation
 Pushing further Mike Riethmuller's [fantastic work](https://codepen.io/collection/nLbRMZ) on type interpolation, Tenet uses JavaScript to interpolate and define a unitless CSS custom property on the root element, which we use as a ratio by which to multiply the next steps up in our font sizing stack, using `calc`.
 
-Put more simply, out of the box, all projects built in Tenet will scale fluidly with viewport width between a minimum and a maximum font-size value, with all headings and sub text scaling up or down from this using a minimum and a maximum ratio, with no media queries at all (aside from those in the browser-support fallback mixins).
+Put more simply, out of the box, all projects built in Tenet will scale fluidly with viewport width between a minimum and a maximum font-size value, with all headings and sub text scaling up or down from this, interpolating between a minimum and a maximum type scaling ratio, with no media queries at all (aside from those in the browser-support fallback mixins).
 
 After years of setting more or less arbitrary font size values on a per-project, per-typeface basis, using many, many media queries, the time/sanity-saving here can barely be overstated. When used with the spacing variables, your designs will scale better through a wider range of viewport widths, meaning fewer media queries. Please do take the time to learn to implement this, as it has the power to make you and your team's projects easier to work on and better for your users.
 
