@@ -1,5 +1,5 @@
 ## Theory and methodology
-This section will be rather long, so feel free to skip to the more practical documentation if you like, though you'll then be missing out on much of what Tenet has to offer.
+This section will be rather long, so feel free to skip to the more [practical documentation](https://github.com/trubblebruin/tenet/wiki/Practical-Documentation)if you like, though you'll then be missing out on much of what Tenet has to offer.
 
 ### A note on speed of work and time-saving
 Many of the decisions here have been made with time-saving in mind, and I'd like to clarify why I consider saving time to be of such value.
