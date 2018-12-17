@@ -1,7 +1,7 @@
 # Tenet
 _As starred by [Chris Coyier](https://github.com/chriscoyier)!_
 
-High designer-engineer happiness when designing and building the frontend of large-scale web software, while avoiding introducing technical debt as much as is possible. Catchy!
+High designer-engineer happiness when designing and building the frontend of large-scale web software, while avoiding introducing technical debt as much as is possible.
 
 ## What is this?
 Tenet is a sensible toolkit for starting large front-end projects, and for prototyping designs for the web. It is opinionated, and a detailed guide to the suggested methodology for working with this toolkit can be found in the [Theory and Methodology](https://github.com/trubblebruin/tenet/wiki/Theory-and-Methodology) section.
