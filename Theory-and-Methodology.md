@@ -1,5 +1,5 @@
 ## Theory and methodology
-This section will be rather long, so feel free to skip to the more [practical documentation](https://github.com/trubblebruin/tenet/wiki/Practical-Documentation) if you like, though you'll then be missing out on much of what Tenet has to offer.
+This section will be rather long, so feel free to skip to the more [practical documentation](https://github.com/tristan-mcdonald/tenet/wiki/Practical-Documentation) if you like, though you'll then be missing out on much of what Tenet has to offer.
 
 ### A note on speed of work and time-saving
 Many of the decisions here have been made with time-saving in mind, and I'd like to clarify why I consider saving time to be of such value.
@@ -40,7 +40,7 @@ Keeping this separation of concerns in mind, one of the reasons that we've chose
 
 Some argue that staying as close as possible to the CSS syntax is safer, but I would guess that to believe this is true, these people must write very few lines of CSS themselves on a daily basis. For decades, programming languages have introduced abstractions to reduce the ability of engineers to introduce bugs into their codebase, and to give engineers the tools to work more quickly and at a higher level of thought. Rust's [Result type](https://doc.rust-lang.org/std/result/enum.Result.html), or Go's [Garbage Collector](https://blog.golang.org/ismmkeynote) are great examples of why this is a solid, time-tested idea.
 
-To this end, our `gulpfile.js` uses Autoprefixer, Babel, Uglify, and HTMLmin, so that humans never have to think about vendor prefixes, transpilation or minification. This separation allows us to use verbose, human-readable colour names, for example, so we can use `color white` and have it compile as `color: #fff;`.
+To this end, our build pipeline uses PostCSS with Autoprefixer, esbuild, Terser and clean-css, so that humans never have to think about vendor prefixes, bundling or minification. This separation allows us to use verbose, human-readable colour names, for example, so we can use `color white` and have it compile as `color: #fff;`.
 
 These values extend throughout our work, being pretty much an extension of the [Zen of Python](https://www.python.org/dev/peps/pep-0020), from the Python programming language. Here are some of the Zen of Python's 19 aphorisms:
 
@@ -63,19 +63,19 @@ This is one of the conventions over which engineers could argue in perpetuity. I
 
 ```stylus
 .element_class_name
-    trans()
+    transition()
     z-index 30
     will-change right
     position absolute
     top 0
     right 0
     mt()
-    margin-right $sp--double
+    margin-right sp(2)
     box-shadow inset 0 -2px 0 $cl--med
     border 1px solid $cl--first--low
     background-color $cl--first
-    padding $sp--half $sp
-    h4()
+    padding sp(1/2) sp(1)
+    display-as-heading($heading-level: 4)
     text-shadow 0 0 .1em $cl--first--low
     color white
 ```

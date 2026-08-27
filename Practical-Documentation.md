@@ -12,16 +12,20 @@ It's helpful to begin with a choice of typeface and a few paragraphs of copy, if
 
 Now experiment with setting the minimum and maximum font-sizes and viewport widths, using the interpolation mixin on the `:root` element in `typography.styl`, resizing the viewport to find a set of values which works for your typeface. It will be helpful to edit the breakpoint values in `breakpoints.styl` to match the minimum and maximum viewport widths that you've settled on here, finding a set of breakpoint values which can be easily parsed by humans (more on this in the section on using breakpoints).
 
-Once you're happy with your body copy, begin editing the ratio values in `type-ratio-interpolation.js` and testing to find a set of heading sizes which work for you between the full range of viewport widths (there are comments in this file to help with this). Note that once you've settled on these values, you'll need to mirror them in the ratio variables in `variables.styl`, for use in our browser-support fallbacks.
+Once you're happy with your body copy, begin editing the ratio values in `modules/type_ratio_interpolation.js` and testing to find a set of heading sizes which work for you between the full range of viewport widths (there are comments in this file to help with this). Note that once you've settled on these values, you'll need to mirror them in the `$ratio--sml` and `$ratio--lrg` variables in `typographic_variables.styl`, for use in our browser-support fallbacks. Keep the viewport range consistent too: the minimum and maximum widths in `type_ratio_interpolation.js` should match those passed to the `interpolation()` call in `typography.styl`, so that the scale ratio and the base font-size finish interpolating at the same viewport width.
 
-Where you wish to override a `font-size` value, for example where an element should semantically be an `h2` but the design calls for a smaller `font-size`, use the mixins in `browser-support-mixins.styl`; in this example we'll use `h4()`. It has been argued that naming these mixins by an arbitrary scale could be more useful here, for example `ratio-multiplied-two-times()` rather than `h3()`, but I find it more human-readable to think of the steps in the font-sizing stack in terms of their default link to heading levels. This may change in future.
+Where you wish to override a `font-size` value, for example where an element should semantically be an `h2` but the design calls for a smaller `font-size`, use `display-as-heading()`, passing the step you want; in this example we'll use `display-as-heading($heading-level: 4)`. It has been argued that naming these steps by an arbitrary scale could be more useful here, for example `ratio-multiplied-two-times()`, but I find it more human-readable to think of the steps in the font-sizing stack in terms of their default link to heading levels. This may change in future.
+
+For the finer steps of the scale which don't correspond to a heading level, there are the `fz--` functions in `browser_support_functions.styl`, such as `fz--minus-one()` for text a step smaller than body copy, and `fz--plus-two()` for a step larger.
 
 When overriding a `font-size` value to be the same as the root `font-size`, simply use the variable `$fz--base` as the `font-size` value.
 
 ## Using spacing and distance values
 One of the most time-saving aspects of this toolkit is how the interpolation of the `:root` element's `font-size` can be used to set any form of spacing value, saving you and your team from pulling static pixel values out of thin air.
 
-The base spacing variable, `$sp`, is always the exact rendered height of a line of body text. This means that using `$sp` as a `margin-top` value of a paragraph element which has another sibling element preceding it will simply look 'right'. You'll also find that the other spacing variables which multiply or divide the base spacing variable give `padding`/`margin` values which look good/correct, while reducing the cognitive burden of coming up with values yourself.
+The base spacing variable, `$sp`, is always the exact rendered height of a line of body text. This means that using `$sp` as a `margin-top` value of a paragraph element which has another sibling element preceding it will simply look 'right'.
+
+Rather than declaring a variable for every fraction and multiple of that base value, we use the spacing function `sp()`, which takes a multiplier: `sp(2)` gives you double the base spacing, `sp(1/2)` gives you half of it, and `sp(4/3)` gives you one and a third. You'll find that values derived this way give `padding`/`margin` values which look good/correct, while reducing the cognitive burden of coming up with values yourself.
 
 We've all worked on codebases which arbitrarily choose to use spacing in multiplications of `5px` or `8px`, and having to do the involved maths while remembering which numbers are used by the codebase on which you're currently working is not the type of work on which humans should be expending their effort. Using these variables also means that you can say goodbye to code like this, which is dull to write and difficult to maintain:
 ```stylus
@@ -35,10 +39,10 @@ padding 10px 15px
 ```
 The replacement to this code would be something like:
 ```stylus
-padding $sp--two-thirds $sp
+padding sp(2/3) sp(1)
 ```
 
-We use these spacing variables, which are various values of the REM unit, to set all margins, padding, and height/width. Where appropriate, feel free to write explicit REM values instead of using the spacing values. For example, you may have a button with `text-transform uppercase`, on which `padding $sp--half $sp` gives an uneven top and bottom padding, as the text's `line-height` makes allowances for descenders in the text. In this case, you could write something like `padding ($sp--half + .1rem) $sp ($sp--half - .1rem)` to resolve the issue. You may also wish to set the width of an element using `width 32rem`, or `width ($sp * 20)`.
+We use these spacing values, which resolve to various values of the REM unit, to set all margins, padding, and height/width. Where appropriate, feel free to write explicit REM values instead. For example, you may have a button with `text-transform uppercase`, on which `padding sp(1/2) sp(1)` gives an uneven top and bottom padding, as the text's `line-height` makes allowances for descenders in the text. In this case, you could write something like `padding (sp(1/2) + .1rem) sp(1) (sp(1/2) - .1rem)` to resolve the issue. You may also wish to set the width of an element using `width 32rem`, or `width sp(20)`.
 
 EM units are useful for setting fluid values based on elements which already have a REM value; for instance `box-shadow 0 0 .1em $cl--dark`.
 
@@ -49,7 +53,7 @@ We use the excellent [Rupture](https://jescalan.github.io/rupture) Stylus librar
 
 In `breakpoints.styl` you'll find slices defined by viewport width; it's a good idea to add plenty of these, so that you'll have less of a need for refactoring or making exceptions mid-project. Bear in mind though that you can absolutely pass a pixel value to Rupture's mixins if need be, rather than a slice number.
 
-We use as many breakpoints as we need without worrying about performance, as our gulpfile compiles them all into as few media queries as possible. A benefit of this is that we can keep our properties together and see how they change with viewport width, like this...
+We use as many breakpoints as we need without worrying about performance, as the build packs them all into as few media queries as possible. A benefit of this is that we can keep our properties together and see how they change with viewport width, like this...
 
 ```stylus
 .element_name
@@ -97,9 +101,7 @@ These mixins save us from using something like `.element:not(:first-child){margi
 Try to use these mixins wherever you might otherwise add a `margin-top` or `margin-left` to the element itself, as you never know which elements of the design will be removed or added in future. This is part of designing a system, rather than a fixed set of views with a fixed set of elements.
 
 ## Further documentation
-The [documentation for Rupture](https://jescalan.github.io/rupture) will help with understanding it's powerful slicing concepts.
-
-Tenet also imports the fantastic [Jeet grid system](http://jeet.gs), at zero cost to your project's file size, but in my own work I have no use for floats and clears these days.
+The [documentation for Rupture](https://jescalan.github.io/rupture) will help with understanding its powerful slicing concepts.
 
 The [Stylus documentation](http://stylus-lang.com) is very well-written and well-designed, and worth reading and experimenting with.
 
